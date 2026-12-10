@@ -1,13 +1,27 @@
 # VentiIoT — Ventilador automático con monitoreo y control remoto
 
 Proyecto de la asignatura **TI3V42 — INACAP** (Ingeniería en Informática), Unidad 3, evaluación individual.
-**Autor:** Daniel Aguilar.
+**Autor:** Daniel Aguilar Alderete · **Profesor:** Antolín Muñoz.
+
+## 📦 Entrega (Evaluación Sumativa U3)
+
+| Entregable | Dónde |
+|---|---|
+| Informe completo (PDF / Word) | [docs/informe/](docs/informe/) · [Release v1.0.0](https://github.com/danielaguilaralderete4-prog/ventiiot-ti3v42/releases/tag/v1.0.0) |
+| Video de demostración (2:40, sin audio) | [docs/evidencia/video/demo_ventiiot.mp4](docs/evidencia/video/demo_ventiiot.mp4) · Release |
+| APK instalable (Android 7.0+) | [Release v1.0.0](https://github.com/danielaguilaralderete4-prog/ventiiot-ti3v42/releases/tag/v1.0.0) |
+| Código de la app Android (Kotlin) | [android/](android/) |
+| Firmware del microcontrolador ESP32 | [firmware/esp32-ventilador/](firmware/esp32-ventilador/) |
+| Gemelo digital del ESP32 usado en las pruebas | [simulador/](simulador/) |
+| Reglas de seguridad de Firestore | [firebase/firestore.rules](firebase/firestore.rules) |
+| Evidencia de pruebas (capturas, Firestore) | [docs/evidencia/](docs/evidencia/) |
+| Arquitectura y protocolo / mockups | [docs/arquitectura.md](docs/arquitectura.md) · [docs/mockups/](docs/mockups/) |
 
 ## 1. Descripción
 
 VentiIoT es la continuación de la Unidad 2 (ventilador controlado por un sensor de temperatura que se
 enciende automáticamente al superar un umbral programado). En esta unidad el sistema se extiende a una
-solución IoT completa: un nodo **ESP32** (simulado en Wokwi) publica telemetría por **MQTT sobre TLS** y
+solución IoT completa: un nodo **ESP32** (firmware para placa real o Wokwi; en las pruebas se usó su gemelo digital, ya que la evaluación es online) publica telemetría por **MQTT sobre TLS** y
 una **aplicación Android** permite monitorear y, según el rol del usuario, controlar el ventilador de
 forma remota. El sistema incorpora autenticación de usuarios, control de acceso por rol, integridad de
 mensajes, operación sin conexión y registro de eventos de seguridad, conforme a **ISO/IEC 27400**.
