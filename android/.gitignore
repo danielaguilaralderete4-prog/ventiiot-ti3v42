@@ -1,0 +1,17 @@
+# Secretos (nunca al repositorio)
+secrets.properties
+app/google-services.json
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks

@@ -1,0 +1,27 @@
+rules_version = '2';
+// Reglas de seguridad de VentiIoT (docs/arquitectura.md, seccion 8)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Usuario: lee/crea solo su propio documento; el rol inicial es "viewer"
+    // y nunca puede modificar su propio rol (el admin se asigna desde la consola).
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.role == "viewer";
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    // Lecturas y eventos: leer y crear si esta autenticado; sin update ni delete.
+    match /devices/{deviceId}/readings/{id} {
+      allow read, create: if request.auth != null;
+      allow update, delete: if false;
+    }
+    match /devices/{deviceId}/events/{id} {
+      allow read, create: if request.auth != null;
+      allow update, delete: if false;
+    }
+  }
+}

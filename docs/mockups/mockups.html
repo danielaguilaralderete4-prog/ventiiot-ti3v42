@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>VentiIoT - Mockups de interfaz</title>
+<style>
+:root{--red:#E30613;--bg:#FAFAFB;--ink:#1B1B1F;--mut:#5B5B62;--sv:#F1F1F4;--out:#C9C9D0;--ok:#2E7D32;--warn:#F59E0B;--info:#1E6FD9;--err:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,system-ui,Arial,sans-serif;background:#e4e4e8;color:var(--ink)}
+h1{font-size:22px;padding:24px 24px 4px}
+.sub{padding:0 24px 12px;color:var(--mut);font-size:14px}
+.grid{display:flex;flex-wrap:wrap;gap:36px;padding:24px;justify-content:center}
+.cell{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font-size:14px;font-weight:600}
+.phone{width:360px;height:760px;background:var(--bg);border-radius:0;position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid #bbb;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.sb{height:24px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:11px;font-weight:600;flex:none}
+.body{flex:1;overflow:hidden;padding:12px 16px}
+.nav{height:64px;background:#fff;border-top:1px solid var(--out);display:flex;flex:none}
+.nav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--mut)}
+.nav div i{width:44px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.nav div.on{color:var(--ink);font-weight:600}
+.nav div.on i{background:#FFDAD6}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav .on svg{stroke:#93000F}
+h2{font-size:22px;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center}
+.chip{font-size:11px;font-weight:600;padding:4px 10px;border-radius:12px;border:1px solid;display:inline-flex;gap:5px;align-items:center}
+.chip b{width:7px;height:7px;border-radius:50%;background:currentColor}
+.card{background:#fff;border:1px solid var(--out);border-radius:12px;padding:12px;margin-top:10px}
+.card .t{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.big{flex:1;background:#fff;border:1px solid var(--out);border-radius:12px;padding:10px 12px}
+.big small{font-size:12px;color:var(--mut)}
+.big .v{font-size:34px;font-weight:600;line-height:1.15}
+.big .v span{font-size:15px;font-weight:400;color:var(--mut);margin-left:3px}
+.ir{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.ir span:first-child{color:var(--mut)}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;background:var(--sv)}
+.btn{background:var(--red);color:#fff;border-radius:14px;height:46px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;gap:8px}
+.btn.out{background:#fff;color:var(--red);border:1px solid var(--out);height:38px;border-radius:19px;font-weight:500}
+.bar{height:6px;background:var(--sv);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.sw{width:44px;height:24px;border-radius:12px;background:var(--red);position:relative}
+.sw:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sl{position:relative;height:22px;margin:6px 0 0}
+.sl:before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--sv);border-radius:2px}
+.sl:after{content:"";position:absolute;left:0;width:43%;top:9px;height:4px;background:var(--red);border-radius:2px}
+.sl b{position:absolute;left:43%;top:2px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--red)}
+.fc{display:flex;gap:6px;margin-top:6px}
+.fc span{font-size:12px;border:1px solid var(--out);border-radius:8px;padding:5px 11px;background:#fff}
+.fc span.s{background:#FFDAD6;border-color:#FFDAD6}
+.field{border:1px solid var(--mut);border-radius:6px;height:50px;position:relative;padding:22px 12px 0;font-size:14px;margin-top:10px}
+.field label{position:absolute;top:5px;left:12px;font-size:11px;color:var(--mut)}
+.field.err{border:2px solid var(--err)}.field.err label{color:var(--err)}
+.help{font-size:11px;color:var(--mut);padding:3px 12px}
+.ev{padding:7px 0;border-bottom:1px solid #e1e1e5}
+.ev p{font-size:12.5px;margin-top:3px}
+.ev em{font-style:normal;font-size:11px;color:var(--mut)}
+.lr{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid #e1e1e5}
+.lr span:first-child{color:var(--mut)}.lr span:last-child{font-weight:500}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+.single .phone{box-shadow:none;border:none}
+.single body,body.single{background:#fff}
+.single h1,.single .sub,.single .cap{display:none}
+.single .grid{padding:0;display:block}
+.single .cell{display:none}.single .cell.show{display:block}
+</style>
+</head>
+<body>
+<h1>VentiIoT - Mockups de interfaz (alta fidelidad)</h1>
+<p class="sub">Aplicación Android (Jetpack Compose, Material 3). Marco 360 x 760 px. Color primario #E30613. Datos de ejemplo.</p>
+<div class="grid">
+
+<!-- 1 LOGIN -->
+<div class="cell" id="login"><div class="cap">1. Login</div>
+<div class="phone"><div class="sb"><span>09:41</span><span>LTE 100%</span></div>
+<div class="body" style="padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+ <div style="width:72px;height:72px;border-radius:20px;background:var(--red);display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></div>
+ <div style="font-size:28px;font-weight:700;margin-top:16px">VentiIoT</div>
+ <div style="color:var(--mut);font-size:14px;margin-bottom:26px">Control y monitoreo de ventilador IoT</div>
+ <div style="width:100%;font-size:20px;font-weight:600">Iniciar sesión</div>
+ <div class="field" style="width:100%"><label>Correo electrónico</label>admin@inacap.cl</div>
+ <div class="field" style="width:100%"><label>Contraseña</label>••••••••••<svg style="position:absolute;right:12px;top:14px" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B5B62" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+ <div class="help" style="width:100%">&nbsp;</div>
+ <div class="btn" style="width:100%;margin-top:6px">Ingresar</div>
+ <div style="margin-top:10px;font-size:14px;color:var(--mut)">¿No tiene cuenta? <span style="color:var(--red);font-weight:600">Registrarse</span></div>
+</div></div></div>
+
+<!-- 2 REGISTRO -->
+<div class="cell" id="registro"><div class="cap">2. Registro</div>
+<div class="phone"><div class="sb"><span>09:41</span><span>LTE 100%</span></div>
+<div class="body" style="padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+ <div style="width:72px;height:72px;border-radius:20px;background:var(--red);display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></div>
+ <div style="font-size:28px;font-weight:700;margin-top:16px">VentiIoT</div>
+ <div style="color:var(--mut);font-size:14px;margin-bottom:26px">Control y monitoreo de ventilador IoT</div>
+ <div style="width:100%;font-size:20px;font-weight:600">Crear cuenta</div>
+ <div class="field" style="width:100%"><label>Correo electrónico</label>operador@inacap.cl</div>
+ <div class="field err" style="width:100%"><label>Contraseña</label>••••••<svg style="position:absolute;right:12px;top:14px" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B5B62" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+ <div class="help" style="width:100%;color:var(--err)">Mínimo 8 caracteres, con letras y números.</div>
+ <div class="btn" style="width:100%;margin-top:14px">Registrarse</div>
+ <div style="margin-top:10px;font-size:14px;color:var(--mut)">¿Ya tiene cuenta? <span style="color:var(--red);font-weight:600">Iniciar sesión</span></div>
+ <div class="note" style="text-align:center">Las cuentas nuevas se crean con rol Visor.</div>
+</div></div></div>
+
+<!-- 3 PANEL ADMIN -->
+<div class="cell" id="panel_admin"><div class="cap">3. Panel (administrador)</div>
+<div class="phone"><div class="sb"><span>09:41</span><span>LTE 100%</span></div>
+<div class="body" style="padding:10px 16px">
+ <div class="row"><h2>Panel</h2><span class="chip" style="color:var(--ok);border-color:var(--ok)"><b></b>Conectado · TLS</span></div>
+ <div class="row" style="gap:12px;margin-top:8px"><div class="big"><small>Temperatura</small><div class="v" style="color:var(--red)">27.4<span>°C</span></div></div><div class="big"><small>Humedad</small><div class="v" style="color:var(--info)">58.0<span>%</span></div></div></div>
+ <div class="card" style="margin-top:8px;padding:10px 12px"><div class="t">Estado del ventilador</div>
+  <div class="row" style="margin-bottom:2px"><span style="font-size:14px">Ventilador</span><span class="pill" style="color:var(--mut)">APAGADO</span></div>
+  <div class="ir"><span>Modo</span><span>AUTO</span></div>
+  <div class="ir"><span>Umbral de encendido</span><span>28.0 °C</span></div>
+  <div class="ir"><span>Batería del nodo</span><span>82 %</span></div><div class="bar"><i style="width:82%"></i></div>
+  <div class="ir" style="margin-top:3px"><span>Última lectura</span><span>09:41:12</span></div></div>
+ <div class="card" style="margin-top:8px;padding:10px 12px"><div class="t">Control (administrador)</div>
+  <div class="btn" style="height:42px">⏻ Encender ventilador</div>
+  <div class="row" style="margin-top:8px"><div><div style="font-size:14px">Modo automático</div><div style="font-size:11px;color:var(--mut)">AUTO: enciende si t ≥ umbral</div></div><div class="sw"></div></div>
+  <div class="ir" style="margin-top:6px"><span>Umbral</span><span>28.0 °C</span></div><div class="sl"><b></b></div>
+  <div class="ir"><span>Intervalo de telemetría</span><span>5 s</span></div>
+  <div class="fc"><span>2 s</span><span class="s">5 s</span><span>10 s</span><span>30 s</span><span>60 s</span></div>
+  <div class="btn out" style="margin-top:8px">Probar enlace (PING)</div></div>
+</div>
+<div class="nav"><div class="on"><i><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0M12 18l4-6"/></svg></i>Panel</div><div><i><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9M3 4v5h5M12 7v5l3 2"/></svg></i>Historial</div><div><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i>Eventos</div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>Ajustes</div></div></div></div>
+
+<!-- 4 PANEL VIEWER -->
+<div class="cell" id="panel_viewer"><div class="cap">4. Panel (visor)</div>
+<div class="phone"><div class="sb"><span>09:41</span><span>LTE 100%</span></div>
+<div class="body">
+ <div class="row"><h2>Panel</h2><span class="chip" style="color:var(--ok);border-color:var(--ok)"><b></b>Conectado · TLS</span></div>
+ <div class="row" style="gap:12px;margin-top:12px"><div class="big"><small>Temperatura</small><div class="v" style="color:var(--red)">27.4<span>°C</span></div></div><div class="big"><small>Humedad</small><div class="v" style="color:var(--info)">58.0<span>%</span></div></div></div>
+ <div class="card"><div class="t">Estado del ventilador</div>
+  <div class="row" style="margin-bottom:2px"><span style="font-size:14px">Ventilador</span><span class="pill" style="color:var(--mut)">APAGADO</span></div>
+  <div class="ir"><span>Modo</span><span>AUTO</span></div>
+  <div class="ir"><span>Umbral de encendido</span><span>28.0 °C</span></div>
+  <div class="ir"><span>Batería del nodo</span><span>82 %</span></div><div class="bar"><i style="width:82%"></i></div>
+  <div class="ir" style="margin-top:3px"><span>Última lectura</span><span>09:41:12</span></div></div>
+ <div class="note">Rol visor: solo monitoreo. Los controles están reservados al administrador.</div>
+</div>
+<div class="nav"><div class="on"><i><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0M12 18l4-6"/></svg></i>Panel</div><div><i><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9M3 4v5h5M12 7v5l3 2"/></svg></i>Historial</div><div><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i>Eventos</div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>Ajustes</div></div></div></div>
+
+<!-- 5 HISTORIAL -->
+<div class="cell" id="historial"><div class="cap">5. Historial</div>
+<div class="phone"><div class="sb"><span>09:41</span><span>LTE 100%</span></div>
+<div class="body">
+ <h2>Historial</h2>
+ <div class="fc" style="margin:10px 0 0"><span class="s">✓ Última hora</span><span>Últimas 24 h</span></div>
+ <div class="card"><div class="t" style="text-transform:none">Temperatura (°C)  ·  línea azul: umbral</div>
+ <svg viewBox="0 0 342 170" width="100%" height="170">
+  <g stroke="#e1e1e5" stroke-width="1"><line x1="26" y1="10" x2="326" y2="10"/><line x1="26" y1="57" x2="326" y2="57"/><line x1="26" y1="103" x2="326" y2="103"/><line x1="26" y1="150" x2="326" y2="150"/></g>
+  <g font-size="9" fill="#5B5B62" text-anchor="end"><text x="22" y="13">30</text><text x="22" y="60">28</text><text x="22" y="106">26</text><text x="22" y="153">24</text></g>
+  <line x1="26" y1="56.7" x2="326" y2="56.7" stroke="#1E6FD9" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <g transform="translate(26,10)"><polyline fill="none" stroke="#E30613" stroke-width="2.2" stroke-linejoin="round" points="0,124.3 27,117.3 55,105.7 82,96.3 109,84.7 136,75.3 164,59 191,47.3 218,54.3 245,66 273,75.3 300,70.7"/><circle cx="300" cy="70.7" r="4" fill="#E30613"/></g>
+  <g font-size="9" fill="#5B5B62" text-anchor="middle"><text x="26" y="164">08:41</text><text x="126" y="164">09:00</text><text x="226" y="164">09:20</text><text x="320" y="164">09:41</text></g>
+ </svg></div>
+ <div style="font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:600">Lecturas (720)</div>
+ <div class="lr"><span>09/12 09:41:12</span><span>27.4 °C · 58.0 % · OFF</span></div>
+ <div class="lr"><span>09/12 09:41:07</span><span>27.5 °C · 57.8 % · OFF</span></div>
+ <div class="lr"><span>09/12 09:41:02</span><span>27.6 °C · 57.9 % · OFF</span></div>
+ <div class="lr"><span>09/12 09:40:57</span><span>27.9 °C · 57.4 % · OFF</span></div>
+ <div class="lr"><span>09/12 09:40:52</span><span>28.1 °C · 57.0 % · ON</span></div>
+ <div class="lr"><span>09/12 09:40:47</span><span>28.4 °C · 56.6 % · ON</span></div>
+</div>
+<div class="nav"><div><i><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0M12 18l4-6"/></svg></i>Panel</div><div class="on"><i><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9M3 4v5h5M12 7v5l3 2"/></svg></i>Historial</div><div><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i>Eventos</div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>Ajustes</div></div></div></div>
+
+<!-- 6 EVENTOS -->
+<div class="cell" id="eventos"><div class="cap">6. Eventos y seguridad</div>
+<div class="phone"><div class="sb"><span>09:41</span><span>LTE 100%</span></div>
+<div class="body">
+ <h2>Eventos y seguridad</h2>
+ <div class="card"><div class="t">Resumen</div>
+  <div class="ir"><span>Tramas rechazadas (HMAC, replay, formato)</span><span style="color:var(--err);font-weight:600">2</span></div>
+  <div class="ir"><span>Eventos registrados</span><span>7</span></div></div>
+ <div style="margin-top:6px">
+ <div class="ev"><div class="row"><span class="pill" style="color:var(--err)">FRAME_REJECTED</span><em>09/12 09:38:44</em></div><p>HMAC inválido en trama DATA descartada</p></div>
+ <div class="ev"><div class="row"><span class="pill" style="color:var(--ok)">ACK</span><em>09/12 09:36:20</em></div><p>FAN=OFF confirmado por vent01 (res=OK)</p></div>
+ <div class="ev"><div class="row"><span class="pill" style="color:var(--warn)">ALERT</span><em>09/12 09:35:02</em></div><p>Temperatura 31.2 °C supera umbral + 3 °C</p></div>
+ <div class="ev"><div class="row"><span class="pill" style="color:var(--err)">FRAME_REJECTED</span><em>09/12 09:31:15</em></div><p>seq repetido (anti-replay), trama descartada</p></div>
+ <div class="ev"><div class="row"><span class="pill" style="color:var(--ok)">DEVICE_ONLINE</span><em>09/12 09:30:01</em></div><p>vent01 en línea (boot=3, fw=1.0.0)</p></div>
+ <div class="ev"><div class="row"><span class="pill" style="color:var(--ok)">LOGIN_OK</span><em>09/12 09:29:40</em></div><p>Inicio de sesión: admin@inacap.cl</p></div>
+ <div class="ev"><div class="row"><span class="pill" style="color:var(--err)">LOGIN_FAIL</span><em>09/12 09:29:12</em></div><p>Credenciales inválidas</p></div>
+ </div>
+</div>
+<div class="nav"><div><i><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0M12 18l4-6"/></svg></i>Panel</div><div><i><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9M3 4v5h5M12 7v5l3 2"/></svg></i>Historial</div><div class="on"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i>Eventos</div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>Ajustes</div></div></div></div>
+
+<!-- 7 AJUSTES -->
+<div class="cell" id="ajustes"><div class="cap">7. Ajustes</div>
+<div class="phone"><div class="sb"><span>09:41</span><span>LTE 100%</span></div>
+<div class="body">
+ <h2>Ajustes</h2>
+ <div class="card"><div class="t">Cuenta</div><div class="ir"><span>Correo</span><span>admin@inacap.cl</span></div><div class="ir"><span>Rol actual</span><span>Administrador</span></div></div>
+ <div class="card"><div class="t">Seguridad del enlace</div>
+  <div class="ir"><span>Transporte</span><span>MQTT sobre TLS (puerto 8883)</span></div>
+  <div class="ir"><span>Estado TLS</span><span style="color:var(--ok)">Activo, certificado validado</span></div>
+  <div class="ir"><span>Integridad de tramas</span><span>HMAC-SHA256 + anti-replay</span></div></div>
+ <div class="card"><div class="t">Dispositivo vent01</div><div class="ir"><span>Intervalo de telemetría</span><span>5 s</span></div><div class="ir"><span>Firmware</span><span>1.0.0</span></div></div>
+ <div class="card"><div class="t">Aplicación</div><div class="ir"><span>Versión</span><span>1.0</span></div></div>
+ <div class="btn" style="margin-top:16px">Cerrar sesión</div>
+</div>
+<div class="nav"><div><i><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0M12 18l4-6"/></svg></i>Panel</div><div><i><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9M3 4v5h5M12 7v5l3 2"/></svg></i>Historial</div><div><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i>Eventos</div><div class="on"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>Ajustes</div></div></div></div>
+
+</div>
+<script>
+var h=location.hash.slice(1);
+if(h){document.body.classList.add('single');var c=document.getElementById(h);if(c)c.classList.add('show');}
+</script>
+</body>
+</html>

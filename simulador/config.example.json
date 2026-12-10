@@ -1,0 +1,10 @@
+{
+  "host": "broker.hivemq.com",
+  "port": 8883,
+  "user": "",
+  "pass": "",
+  "hmacKey": "cambia-esta-clave-compartida-ti3v42",
+  "deviceId": "vent01",
+  "caSeleccion": 1,
+  "webPort": 8080
+}

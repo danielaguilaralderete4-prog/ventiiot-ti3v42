@@ -1,0 +1,36 @@
+# Archivos de la evaluación (material del curso)
+TI3V42_U3_S8_ES2.pdf
+Criterios a evaluar.docx
+Carta-1-vert.docx
+
+# Herramientas del asistente
+.claude/
+
+# Secretos (nunca al repositorio)
+android/secrets.properties
+**/google-services.json
+firmware/**/secrets.h
+
+# Compilación y entorno Android
+android/build/
+android/app/build/
+android/.gradle/
+.gradle/
+.idea/
+*.iml
+local.properties
+.externalNativeBuild/
+.cxx/
+# Binarios: se versionan solo si se publican como release
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Temporales de Office
+docs/informe/~$*
+~$*
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

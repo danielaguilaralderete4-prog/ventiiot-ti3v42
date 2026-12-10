@@ -1,0 +1,98 @@
+{
+  "fecha": "2026-12-10T03:36:57.682Z",
+  "proyecto": "ventilot-7f69f",
+  "lecturas": "597",
+  "eventos": "54",
+  "sinAuthHTTP": 403,
+  "escaladaRolHTTP": 403,
+  "ultimas": [
+    {
+      "id": "0wVMSfWZMNxTQT7BTM9l",
+      "seq": "529",
+      "t": 29.8,
+      "h": 58,
+      "fan": false,
+      "mode": "AUTO",
+      "th": 31,
+      "buf": false,
+      "ts": "2026-12-10T03:36:32.919Z"
+    },
+    {
+      "id": "zpcI6Ad9ihTj0Agqu55d",
+      "seq": "528",
+      "t": 29.8,
+      "h": 58,
+      "fan": false,
+      "mode": "AUTO",
+      "th": 31,
+      "buf": false,
+      "ts": "2026-12-10T03:36:31.986Z"
+    },
+    {
+      "id": "heyd0mqhqkcF63Jq8dyH",
+      "seq": "527",
+      "t": 29.8,
+      "h": 58,
+      "fan": false,
+      "mode": "AUTO",
+      "th": 31,
+      "buf": false,
+      "ts": "2026-12-10T03:36:28.853Z"
+    },
+    {
+      "id": "AKepp5SlWyf0NYXhbSSp",
+      "seq": "526",
+      "t": 29.8,
+      "h": 58,
+      "fan": false,
+      "mode": "AUTO",
+      "th": 31,
+      "buf": false,
+      "ts": "2026-12-10T03:36:26.818Z"
+    },
+    {
+      "id": "EkDaSETNOZnfpPkW2AB7",
+      "seq": "525",
+      "t": 29.8,
+      "h": 58,
+      "fan": false,
+      "mode": "AUTO",
+      "th": 31,
+      "buf": false,
+      "ts": "2026-12-10T03:36:24.861Z"
+    },
+    {
+      "id": "8csJQ8dOrutBOsbG8ZrJ",
+      "seq": "524",
+      "t": 29.8,
+      "h": 58,
+      "fan": false,
+      "mode": "AUTO",
+      "th": 31,
+      "buf": false,
+      "ts": "2026-12-10T03:36:23.448Z"
+    },
+    {
+      "id": "KCpySzITWEuLLz4OlObs",
+      "seq": "523",
+      "t": 29.8,
+      "h": 58,
+      "fan": false,
+      "mode": "AUTO",
+      "th": 31,
+      "buf": false,
+      "ts": "2026-12-10T03:36:20.779Z"
+    },
+    {
+      "id": "ekb5RIsYu2L7pisNAuTR",
+      "seq": "522",
+      "t": 29.8,
+      "h": 58,
+      "fan": false,
+      "mode": "AUTO",
+      "th": 31,
+      "buf": false,
+      "ts": "2026-12-10T03:36:18.775Z"
+    }
+  ]
+}

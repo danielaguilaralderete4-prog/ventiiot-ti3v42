@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemelo digital ESP32 · VentiIoT</title>
+<style>
+  :root{
+    --bg:#0a101d; --card:#121b2e; --card2:#17233a; --line:#25344f; --txt:#e6edf8; --mut:#8b9bb8;
+    --acc:#2dd4bf; --blue:#3b82f6; --red:#ef4444; --green:#22c55e; --amber:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#14213d 0,#0a101d 60%);color:var(--txt);
+    font:14px/1.45 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+  header{display:flex;align-items:center;gap:14px;padding:16px 26px;border-bottom:1px solid var(--line);background:rgba(10,16,29,.7);backdrop-filter:blur(6px)}
+  header h1{font-size:20px;margin:0;font-weight:600;letter-spacing:.2px}
+  header h1 span{color:var(--acc)}
+  header .sub{color:var(--mut);font-size:12.5px}
+  .badge{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+  .dot.ok{background:var(--green);box-shadow:0 0 8px var(--green)}
+  main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:18px;padding:18px 26px 26px;max-width:1500px;margin:0 auto}
+  .card{background:linear-gradient(180deg,var(--card),#0f1829);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h2{margin:0 0 12px;font-size:12.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+  .col{display:flex;flex-direction:column;gap:18px}
+  svg{width:100%;height:auto;display:block}
+  .ctl{margin-bottom:14px}
+  .ctl label{display:flex;justify-content:space-between;color:var(--mut);margin-bottom:4px}
+  .ctl label b{color:var(--txt);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--acc)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;transition:.15s}
+  button:hover{border-color:var(--acc);color:#fff}
+  button.on{background:rgba(45,212,191,.15);border-color:var(--acc);color:var(--acc)}
+  button.warn{border-color:#7f1d1d;color:#fecaca;background:#2a1216}
+  button.warn.restore{border-color:#14532d;color:#bbf7d0;background:#0f2a1b}
+  .sw{display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:14px;user-select:none}
+  .sw input{display:none}
+  .sw i{width:40px;height:22px;border-radius:12px;background:#2a3753;position:relative;transition:.2s;flex:none}
+  .sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#cbd5e1;transition:.2s}
+  .sw input:checked+i{background:var(--red)}
+  .sw input:checked+i::after{left:21px;background:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kv{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .kv small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+  .kv span{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+  .kv span.g{color:var(--green)} .kv span.r{color:var(--red)} .kv span.a{color:var(--amber)}
+  .mon{grid-column:1/-1}
+  #serial{background:#05080f;border:1px solid var(--line);border-radius:10px;height:300px;overflow:auto;padding:10px 12px;
+    font:12.5px/1.5 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;word-break:break-all}
+  #serial div .ts{color:#4b5b78;margin-right:8px}
+  .tx{color:#7dd3fc}.rx{color:#c4b5fd}.err{color:#fca5a5}.warn2{color:#fcd34d}.net{color:#86efac}.fan{color:#5eead4}.def{color:#cbd5e1}
+  .sendrow{display:flex;gap:8px;margin-top:10px}
+  .sendrow input{flex:1;background:#05080f;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:8px 10px;font:12.5px Consolas,monospace}
+  .sendrow input:focus{outline:none;border-color:var(--acc)}
+  .hint{color:var(--mut);font-size:12px;margin-top:6px}
+  /* Dibujo del circuito */
+  .wire{fill:none;stroke:#3a4a68;stroke-width:3;stroke-linecap:round;transition:stroke .2s}
+  .wire.act{stroke:var(--amber)}
+  .wire.blue.act{stroke:#60a5fa}.wire.red.act{stroke:#f87171}.wire.green.act{stroke:#4ade80}
+  .pin{fill:#cbd5e1}
+  .pl{fill:#9fb0cf;font:11px Consolas,monospace}
+  .lbl{fill:#9fb0cf;font:12px "Segoe UI",sans-serif}
+  .val{fill:#e6edf8;font:600 13px "Segoe UI",sans-serif}
+  .led{transition:.15s}
+  .led.on.blue{fill:#60a5fa;filter:drop-shadow(0 0 10px #3b82f6)}
+  .led.on.red{fill:#f87171;filter:drop-shadow(0 0 10px #ef4444)}
+  .led.on.green{fill:#4ade80;filter:drop-shadow(0 0 10px #22c55e)}
+  .blades{transform-origin:0 0}
+  .blades.on{animation:spin .45s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:1000px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Gemelo digital <span>ESP32</span> · VentiIoT</h1>
+    <div class="sub">Réplica local del firmware <code>esp32-ventilador/sketch.ino</code> · protocolo MQTT/TLS con HMAC-SHA256</div>
+  </div>
+  <div class="badge"><div class="dot" id="srvDot"></div><span id="srvTxt">Conectando…</span></div>
+</header>
+
+<main>
+  <div class="col">
+    <section class="card">
+      <h2>Circuito (según diagram.json)</h2>
+      <svg viewBox="0 0 980 540" role="img" aria-label="Circuito ESP32 con DHT22, relé, ventilador, LED y potenciómetro">
+        <defs>
+          <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14403a"/><stop offset="1" stop-color="#0c2824"/></linearGradient>
+        </defs>
+
+        <!-- Cables -->
+        <path class="wire" id="wDht" d="M180 170 H360"/>
+        <path class="wire" id="wPot" d="M170 300 H360"/>
+        <path class="wire red" id="wAlarm" d="M360 420 H250 M210 420 H168"/>
+        <path class="wire" id="wRele" d="M560 140 H680"/>
+        <path class="wire" id="wFan" d="M810 105 H880 V198"/>
+        <path class="wire blue" id="wBlue" d="M560 260 H620 M660 260 H692"/>
+        <path class="wire green" id="wGreen" d="M560 380 H620 M660 380 H692"/>
+
+        <!-- Placa ESP32 -->
+        <rect x="360" y="70" width="200" height="440" rx="12" fill="url(#pcb)" stroke="#2f7a6e" stroke-width="2"/>
+        <rect x="410" y="40" width="100" height="40" rx="4" fill="#0a1d1a" stroke="#2f7a6e"/>
+        <path d="M420 74 v-20 h14 v12 h14 v-12 h14 v12 h14 v-12 h14" fill="none" stroke="#2dd4bf" stroke-width="2"/>
+        <rect x="415" y="150" width="90" height="90" rx="6" fill="#0b1513" stroke="#3a5a54"/>
+        <text x="460" y="190" text-anchor="middle" class="val">ESP32</text>
+        <text x="460" y="208" text-anchor="middle" class="pl">WROOM-32</text>
+        <text x="460" y="470" text-anchor="middle" class="lbl">ESP32 DevKit</text>
+        <rect x="448" y="488" width="24" height="14" rx="2" fill="#a1a1aa"/>
+        <circle cx="530" cy="110" r="5" id="espLed" fill="#22c55e"/>
+        <text x="518" y="128" class="pl" text-anchor="middle">PWR</text>
+
+        <!-- Pines -->
+        <g>
+          <circle class="pin" cx="360" cy="170" r="5"/><text class="pl" x="372" y="174">GPIO15</text>
+          <circle class="pin" cx="360" cy="300" r="5"/><text class="pl" x="372" y="304">GPIO34</text>
+          <circle class="pin" cx="360" cy="420" r="5"/><text class="pl" x="372" y="424">GPIO2</text>
+          <circle class="pin" cx="560" cy="140" r="5"/><text class="pl" x="548" y="144" text-anchor="end">GPIO26</text>
+          <circle class="pin" cx="560" cy="260" r="5"/><text class="pl" x="548" y="264" text-anchor="end">GPIO27</text>
+          <circle class="pin" cx="560" cy="380" r="5"/><text class="pl" x="548" y="384" text-anchor="end">GPIO4</text>
+        </g>
+
+        <!-- DHT22 -->
+        <g>
+          <rect x="70" y="110" width="110" height="120" rx="8" fill="#e8eef9" stroke="#9fb0cf"/>
+          <g fill="#c4cfe3"><rect x="82" y="122" width="86" height="6" rx="2"/><rect x="82" y="134" width="86" height="6" rx="2"/><rect x="82" y="146" width="86" height="6" rx="2"/></g>
+          <text x="125" y="178" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="15" font-family="Segoe UI">DHT22</text>
+          <text id="dhtT" x="125" y="198" text-anchor="middle" fill="#0f172a" font-weight="600" font-size="12" font-family="Segoe UI">--</text>
+          <text id="dhtH" x="125" y="214" text-anchor="middle" fill="#0f172a" font-size="12" font-family="Segoe UI">--</text>
+          <text x="125" y="250" text-anchor="middle" class="lbl">Sensor temp./humedad</text>
+          <text x="196" y="163" class="pl">SDA</text>
+        </g>
+
+        <!-- Potenciómetro -->
+        <g transform="translate(130,300)">
+          <circle r="40" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+          <circle r="26" fill="#334155"/>
+          <g id="potKnob"><line x1="0" y1="0" x2="0" y2="-24" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/></g>
+          <text y="62" text-anchor="middle" class="lbl">Potenciómetro (batería)</text>
+          <text y="80" text-anchor="middle" class="val" id="potTxt">50 %</text>
+        </g>
+
+        <!-- LED rojo alarma -->
+        <rect x="210" y="412" width="40" height="16" rx="3" fill="#a16207"/><text x="230" y="406" class="pl" text-anchor="middle">220Ω</text>
+        <circle class="led red" id="ledAlarm" cx="152" cy="420" r="16" fill="#4a1d1d" stroke="#7f1d1d" stroke-width="2"/>
+        <text x="152" y="456" class="lbl" text-anchor="middle">LED rojo · alarma</text>
+
+        <!-- Relé -->
+        <g>
+          <rect x="680" y="70" width="130" height="100" rx="8" fill="#1d4ed8" stroke="#60a5fa"/>
+          <rect x="696" y="84" width="46" height="40" rx="3" fill="#0b1b4d"/>
+          <text x="719" y="109" text-anchor="middle" fill="#93c5fd" font-size="11" font-family="Consolas">SRD</text>
+          <circle id="relayLed" cx="780" cy="92" r="6" fill="#3a1b1b"/>
+          <text x="745" y="150" text-anchor="middle" fill="#dbeafe" font-size="13" font-family="Segoe UI" font-weight="600">Módulo relé</text>
+          <text x="690" y="138" class="pl" fill="#bfdbfe" style="fill:#bfdbfe">IN</text>
+          <text id="relayTxt" x="745" y="186" text-anchor="middle" class="lbl">Contacto abierto</text>
+        </g>
+
+        <!-- LED azul -->
+        <rect x="620" y="252" width="40" height="16" rx="3" fill="#a16207"/><text x="640" y="246" class="pl" text-anchor="middle">220Ω</text>
+        <circle class="led blue" id="ledFan" cx="708" cy="260" r="16" fill="#1e2f55" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="708" y="296" class="lbl" text-anchor="middle">LED azul · ventilador</text>
+
+        <!-- LED verde -->
+        <rect x="620" y="372" width="40" height="16" rx="3" fill="#a16207"/><text x="640" y="366" class="pl" text-anchor="middle">220Ω</text>
+        <circle class="led green" id="ledConn" cx="708" cy="380" r="16" fill="#12361f" stroke="#15803d" stroke-width="2"/>
+        <text x="708" y="416" class="lbl" text-anchor="middle">LED verde · conectado</text>
+
+        <!-- Ventilador -->
+        <g transform="translate(880,260)">
+          <circle r="62" fill="#0f1a2e" stroke="#334155" stroke-width="4"/>
+          <circle r="54" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <g class="blades" id="blades">
+            <g fill="#94a3b8" stroke="#cbd5e1" stroke-width="1">
+              <ellipse cx="0" cy="-30" rx="15" ry="28"/>
+              <ellipse cx="0" cy="-30" rx="15" ry="28" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-30" rx="15" ry="28" transform="rotate(240)"/>
+            </g>
+          </g>
+          <circle r="9" fill="#475569" stroke="#e2e8f0"/>
+          <rect x="-8" y="62" width="16" height="30" fill="#334155"/>
+          <rect x="-34" y="90" width="68" height="8" rx="3" fill="#334155"/>
+          <text y="122" text-anchor="middle" class="lbl">Ventilador</text>
+          <text y="140" text-anchor="middle" class="val" id="fanTxt">APAGADO</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="card mon">
+      <h2>Monitor serial (115200 baudios)</h2>
+      <div id="serial"></div>
+      <div class="sendrow">
+        <input id="serIn" autocomplete="off" spellcheck="false" placeholder="CMD;cid=local;seq=1;op=FAN;val=ON">
+        <button id="serBtn">Enviar</button>
+        <button id="serClr">Limpiar</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button data-cmd="CMD;cid=local;seq=1;op=PING;val=0">PING</button>
+        <button data-cmd="CMD;cid=local;seq=1;op=FAN;val=ON">FAN ON</button>
+        <button data-cmd="CMD;cid=local;seq=1;op=FAN;val=OFF">FAN OFF</button>
+        <button data-cmd="CMD;cid=local;seq=1;op=MODE;val=AUTO">MODE AUTO</button>
+        <button data-cmd="CMD;cid=local;seq=1;op=TH;val=30.5">TH 30.5</button>
+        <button data-cmd="CMD;cid=local;seq=1;op=INT;val=2">INT 2</button>
+      </div>
+      <div class="hint">Igual que el firmware por Serial: se exigen <code>cid</code>, <code>seq</code>, <code>op</code> y <code>val</code>; el HMAC se ignora en el origen local y el anti-replay no aplica.</div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <h2>Entradas simuladas</h2>
+      <div class="ctl"><label>Temperatura del DHT22 <b id="tLbl">24.0 °C</b></label>
+        <input type="range" id="tIn" min="10" max="50" step="0.1" value="24"></div>
+      <div class="ctl"><label>Humedad del DHT22 <b id="hLbl">55.0 %</b></label>
+        <input type="range" id="hIn" min="0" max="100" step="0.1" value="55"></div>
+      <div class="row" style="margin-bottom:14px">
+        <button id="bUp">Calentar gradual</button>
+        <button id="bDown">Enfriar gradual</button>
+        <button id="bStop">Detener</button>
+      </div>
+      <div class="ctl"><label>Batería (potenciómetro) <b id="bLbl">50 %</b></label>
+        <input type="range" id="bIn" min="0" max="100" step="1" value="50"></div>
+      <label class="sw"><input type="checkbox" id="fIn"><i></i><span>Simular falla del sensor DHT22</span></label>
+      <button id="netBtn" class="warn" style="width:100%">Cortar conexión (simular caída de red)</button>
+    </section>
+
+    <section class="card">
+      <h2>Estado del dispositivo</h2>
+      <div class="grid">
+        <div class="kv"><small>Modo</small><span id="sModo">-</span></div>
+        <div class="kv"><small>Umbral (th)</small><span id="sTh">-</span></div>
+        <div class="kv"><small>Intervalo (int)</small><span id="sInt">-</span></div>
+        <div class="kv"><small>Ventilador (fan)</small><span id="sFan">-</span></div>
+        <div class="kv"><small>Boot</small><span id="sBoot">-</span></div>
+        <div class="kv"><small>Seq (DATA)</small><span id="sSeq">-</span></div>
+        <div class="kv"><small>Wi-Fi</small><span id="sWifi">-</span></div>
+        <div class="kv"><small>MQTT</small><span id="sMqtt">-</span></div>
+        <div class="kv"><small>TLS</small><span id="sTls">-</span></div>
+        <div class="kv"><small>Buffer offline</small><span id="sBuf">-</span></div>
+        <div class="kv"><small>Sensor</small><span id="sSens">-</span></div>
+        <div class="kv"><small>Batería (bat)</small><span id="sBat">-</span></div>
+      </div>
+      <div class="hint">Broker: mqtts · tópicos <code>inacap/ti3v42/vent01/{telemetry,cmd,ack,status}</code> · clientId <code>esp32-vent01</code></div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let ws, estado = null;
+  const send = (o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
+
+  // ---- Monitor serial
+  const box = $('serial');
+  function clase(l) {
+    if (/^\[(TX-FALLO|RECHAZADA)/.test(l)) return 'err';
+    if (/^\[TX\]/.test(l)) return 'tx';
+    if (/^\[(RX|LOCAL)/.test(l)) return 'rx';
+    if (/^\[(ALARMA|SENSOR|BUFFER)/.test(l)) return 'warn2';
+    if (/^\[(MQTT|WIFI)/.test(l)) return 'net';
+    if (/^\[FAN/.test(l)) return 'fan';
+    return 'def';
+  }
+  function agregar(ts, linea) {
+    const pegado = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+    const d = document.createElement('div');
+    d.className = clase(linea);
+    const s = document.createElement('span'); s.className = 'ts'; s.textContent = ts;
+    d.appendChild(s); d.appendChild(document.createTextNode(linea));
+    box.appendChild(d);
+    while (box.childNodes.length > 600) box.removeChild(box.firstChild);
+    if (pegado) box.scrollTop = box.scrollHeight;
+  }
+  function enviarSerial(txt) { if (txt.trim()) send({ type: 'serial', v: txt.trim() }); }
+  $('serBtn').onclick = () => { enviarSerial($('serIn').value); $('serIn').value = ''; };
+  $('serIn').onkeydown = (e) => { if (e.key === 'Enter') $('serBtn').click(); };
+  $('serClr').onclick = () => { box.textContent = ''; };
+  document.querySelectorAll('[data-cmd]').forEach((b) => { b.onclick = () => enviarSerial(b.dataset.cmd); });
+
+  // ---- Controles
+  function slider(id, lblId, tipo, fmt) {
+    const el = $(id);
+    el.oninput = () => { $(lblId).textContent = fmt(el.value); send({ type: tipo, v: Number(el.value) }); };
+  }
+  slider('tIn', 'tLbl', 'temp', (v) => Number(v).toFixed(1) + ' °C');
+  slider('hIn', 'hLbl', 'hum', (v) => Number(v).toFixed(1) + ' %');
+  slider('bIn', 'bLbl', 'bat', (v) => v + ' %');
+  $('fIn').onchange = () => send({ type: 'falla', v: $('fIn').checked });
+  $('bUp').onclick = () => send({ type: 'rampa', v: 'up' });
+  $('bDown').onclick = () => send({ type: 'rampa', v: 'down' });
+  $('bStop').onclick = () => send({ type: 'rampa', v: null });
+  $('netBtn').onclick = () => send({ type: 'red', v: !(estado && estado.red) });
+
+  // ---- Render de estado
+  function setSlider(id, lblId, val, fmt) {
+    const el = $(id);
+    if (document.activeElement !== el) el.value = val;
+    $(lblId).textContent = fmt(val);
+  }
+  const f1 = (x) => Number(x).toFixed(1);
+  function val(id, txt, cls) { const e = $(id); e.textContent = txt; e.className = cls || ''; }
+  function render(s) {
+    estado = s;
+    const e = s.entrada;
+    setSlider('tIn', 'tLbl', e.t, (v) => f1(v) + ' °C');
+    setSlider('hIn', 'hLbl', e.h, (v) => f1(v) + ' %');
+    setSlider('bIn', 'bLbl', e.bateriaPct, (v) => v + ' %');
+    $('fIn').checked = e.sensorRoto;
+    $('bUp').classList.toggle('on', s.rampa === 'up');
+    $('bDown').classList.toggle('on', s.rampa === 'down');
+    const nb = $('netBtn');
+    nb.textContent = s.red ? 'Cortar conexión (simular caída de red)' : 'Restablecer conexión';
+    nb.className = s.red ? 'warn' : 'warn restore';
+
+    val('sModo', s.modo);
+    val('sTh', f1(s.umbral) + ' °C');
+    val('sInt', s.intervalo + ' s');
+    val('sFan', s.fan ? 'ON' : 'OFF', s.fan ? 'g' : '');
+    val('sBoot', s.boot);
+    val('sSeq', s.seq);
+    val('sWifi', { up: 'conectado', connecting: 'conectando', down: 'sin red' }[s.wifi], s.wifi === 'up' ? 'g' : 'r');
+    val('sMqtt', s.mqtt, s.mqtt === 'conectado' ? 'g' : s.mqtt === 'conectando' ? 'a' : 'r');
+    val('sTls', s.tls === 'validado' ? 'validado' : '-', s.tls === 'validado' ? 'g' : '');
+    val('sBuf', s.buffer + ' / ' + s.bufferMax, s.buffer ? 'a' : '');
+    val('sSens', s.fallaSensor ? 'FALLA' : (s.fallasSeguidas ? 'inestable (' + s.fallasSeguidas + '/3)' : 'OK'), s.fallaSensor ? 'r' : s.fallasSeguidas ? 'a' : 'g');
+    val('sBat', s.bat + ' %');
+
+    // Dibujo
+    $('dhtT').textContent = e.sensorRoto ? 'ERROR' : f1(e.t) + ' °C';
+    $('dhtH').textContent = e.sensorRoto ? '' : f1(e.h) + ' %';
+    $('potKnob').setAttribute('transform', 'rotate(' + (-135 + e.bateriaPct * 2.7) + ')');
+    $('potTxt').textContent = e.bateriaPct + ' %';
+    const o = s.out;
+    $('ledFan').classList.toggle('on', o.ledFan);
+    $('ledAlarm').classList.toggle('on', o.ledAlarm);
+    $('ledConn').classList.toggle('on', o.ledConn);
+    $('blades').classList.toggle('on', o.rele);
+    $('wRele').classList.toggle('act', o.rele);
+    $('wFan').classList.toggle('act', o.rele);
+    $('wBlue').classList.toggle('act', o.ledFan);
+    $('wAlarm').classList.toggle('act', o.ledAlarm);
+    $('wGreen').classList.toggle('act', o.ledConn);
+    $('relayLed').setAttribute('fill', o.rele ? '#f87171' : '#3a1b1b');
+    $('relayTxt').textContent = o.rele ? 'Contacto cerrado' : 'Contacto abierto';
+    $('fanTxt').textContent = o.rele ? 'ENCENDIDO' : 'APAGADO';
+  }
+
+  // ---- WebSocket
+  function conectar() {
+    ws = new WebSocket('ws://' + location.host);
+    ws.onopen = () => { $('srvDot').classList.add('ok'); $('srvTxt').textContent = 'Simulador en ejecución'; };
+    ws.onclose = () => { $('srvDot').classList.remove('ok'); $('srvTxt').textContent = 'Servidor desconectado, reintentando…'; setTimeout(conectar, 1500); };
+    ws.onmessage = (ev) => {
+      const m = JSON.parse(ev.data);
+      if (m.type === 'init') { box.textContent = ''; m.historial.forEach((h) => agregar(h.ts, h.linea)); render(m.estado); }
+      else if (m.type === 'log') agregar(m.ts, m.linea);
+      else if (m.type === 'estado') render(m.estado);
+    };
+  }
+  conectar();
+})();
+</script>
+</body>
+</html>

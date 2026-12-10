@@ -1,0 +1,16 @@
+{
+  "name": "ventiiot-gemelo-digital-esp32",
+  "version": "1.0.0",
+  "description": "Gemelo digital del ESP32 de VentiIoT (firmware esp32-ventilador) para Node.js",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "mqtt": "5.17.0",
+    "ws": "8.23.2"
+  }
+}
