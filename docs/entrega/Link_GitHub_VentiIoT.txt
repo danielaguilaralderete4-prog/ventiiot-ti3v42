@@ -1,0 +1,18 @@
+Evaluación Sumativa Unidad 3 - Aplicación Móvil + Microcontroladores
+Asignatura: Aplicaciones Móviles para IoT (TI3V42) - INACAP
+Alumno: Daniel Aguilar Alderete
+Profesor: Antolín Muñoz
+Proyecto: VentiIoT - Control y monitoreo seguro de un ventilador IoT
+
+Repositorio GitHub (código de la aplicación desarrollada):
+https://github.com/danielaguilaralderete4-prog/ventiiot-ti3v42
+
+Release v1.0.0 (APK instalable, video de demostración e informe):
+https://github.com/danielaguilaralderete4-prog/ventiiot-ti3v42/releases/tag/v1.0.0
+
+Contenido del repositorio:
+- android/   : App Android en Kotlin (Jetpack Compose, Firebase Auth/Firestore, MQTT sobre TLS, Room, WorkManager)
+- firmware/  : Firmware del ESP32 (Arduino C++) para el ventilador con sensor DHT22
+- simulador/ : Gemelo digital del ESP32 usado en las pruebas (evaluación online, sin hardware físico)
+- firebase/  : Reglas de seguridad de Cloud Firestore
+- docs/      : Arquitectura, mockups, evidencia (capturas y video) e informe

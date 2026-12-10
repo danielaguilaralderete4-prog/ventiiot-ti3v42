@@ -4,6 +4,7 @@ import cl.inacap.ventiladoriot.model.Role
 import cl.inacap.ventiladoriot.model.UserInfo
 import cl.inacap.ventiladoriot.security.SecurePrefs
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
@@ -129,6 +130,7 @@ class AuthRepository(
         is FirebaseAuthInvalidCredentialsException -> "Correo o contraseña incorrectos."
         is FirebaseAuthUserCollisionException -> "Ya existe una cuenta con ese correo."
         is FirebaseAuthWeakPasswordException -> "La contraseña es demasiado débil."
+        is FirebaseTooManyRequestsException -> "Demasiados intentos fallidos. Por seguridad, espere unos minutos e intente nuevamente."
         is FirebaseNetworkException -> "Sin conexión a Internet. Intente nuevamente."
         is TimeoutCancellationException -> "El servidor no respondió a tiempo. Revise su conexión e intente nuevamente."
         else -> "No fue posible completar la operación (${e.javaClass.simpleName})."
